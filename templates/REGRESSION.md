@@ -15,6 +15,12 @@ u boleh bilang ke user: "selesai, sudah dites."
 - [ ] Kolom tidak bergeser (baris terakhir sesuai format)
 - [ ] Timestamp tersimpan sebagai date, bukan string
 
+## 2b. Data (Calendar/Gmail, kalau dipakai)
+
+- [ ] Sheet `events`: kolom G (event_id) terisi setelah proses
+- [ ] Sheet `email_out`: status `kirim` ter-update setelah kirim
+- [ ] Tidak ada event / email dobel (kunci berfungsi)
+
 ## 3. Dedup
 
 - [ ] Kirim pesan dua kali → bot hanya proses sekali

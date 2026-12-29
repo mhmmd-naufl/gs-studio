@@ -26,9 +26,11 @@ Kalau user minta banyak hal sekaligus, prioritaskan dan konfirmasi ulang.
 | Kebutuhan | Template |
 |---|---|
 | Bot Telegram (polling) | `templates/bot.gs` |
-| Bot Telegram (webhook via App Engine) | `references/telegram.md` → bagian webhook |
+| Bot Telegram (webhook via Web App) | `templates/webhook.gs` |
 | Trigger waktu / onEdit / onFormSubmit | `templates/trigger.gs` |
-| Simpan dulu, AI belakangan | `templates/trigger.gs` + `references/sheets.md` |
+| Automasi Google Calendar | `templates/calendar.gs` |
+| Automasi Gmail | `templates/gmail.gs` |
+| Simpan dulu, AI belakangan | `templates/trigger.gs` + `references/openrouter.md` |
 
 ### 4. Bangun satu modul, tes satu modul
 

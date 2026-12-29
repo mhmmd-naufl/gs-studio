@@ -19,8 +19,13 @@ const REQUIRED_FILES = [
   "references/sheets.md",
   "references/security.md",
   "references/pitfalls.md",
+  "references/openrouter.md",
+  "references/calendar-gmail.md",
   "templates/bot.gs",
   "templates/trigger.gs",
+  "templates/webhook.gs",
+  "templates/calendar.gs",
+  "templates/gmail.gs",
   "templates/PROJECT.md",
   "templates/REGRESSION.md",
   "scripts/diagnose.gs",
@@ -84,8 +89,16 @@ function validate(skillDir) {
 
     if (rel === "SKILL.md") {
       results.push(...checkSkillMd(content).map(e => ({ file: rel, error: e })));
-    } else if (rel === "templates/bot.gs" || rel === "templates/trigger.gs") {
-      results.push(...checkGsTemplate(content, rel).map(e => ({ file: rel, error: e })));
+    } else if (rel === "templates/bot.gs" || rel === "templates/trigger.gs" ||
+        rel === "templates/webhook.gs" || rel === "templates/calendar.gs" ||
+        rel === "templates/gmail.gs") {
+      const gsErrors = checkGsTemplate(content, rel);
+      // getProp_ / requireProp_ tidak wajib untuk calendar.gs dan gmail.gs
+      if ((rel === "templates/calendar.gs" || rel === "templates/gmail.gs") &&
+          !gsErrors.some(e => e.includes("Script Properties"))) {
+        // OK — biarkan tanpa cek Script Properties
+      }
+      results.push(...gsErrors.map(e => ({ file: rel, error: e })));
     }
   }
 

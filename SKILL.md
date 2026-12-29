@@ -35,11 +35,16 @@ Kalau ambigu, tanya user dulu, jangan tebak.
 - `references/sheets.md` — pola save-dulu-baru-AI, kunci, format data
 - `references/security.md` — Script Properties, penyamaran, aturan secret
 - `references/pitfalls.md` — daftar jebakan umum (debounce, rate limit, dobel)
+- `references/openrouter.md` — pola callAi_, limit, error handling, nama model
+- `references/calendar-gmail.md` — akses Calendar/Gmail, struktur sheet, limit
 
 ## Template
 
-- `templates/bot.gs` — kerangka bot Telegram + dedup pesan
-- `templates/trigger.gs` — kerangka trigger Apps Script + save-dulu-baru-AI
+- `templates/bot.gs` — kerangka bot Telegram (polling) + dedup + backoff 429
+- `templates/webhook.gs` — kerangka bot Telegram (webhook via Web App)
+- `templates/trigger.gs` — kerangka trigger Apps Script (onEdit + backfill)
+- `templates/calendar.gs` — kerangka Calendar (buat/hapus event dari sheet)
+- `templates/gmail.gs` — kerangka Gmail (baca inbox, kirim email dari sheet)
 - `templates/PROJECT.md` — dokumentasi project (simpan di repo user)
 - `templates/REGRESSION.md` — checklist regresi sebelum klaim "beres"
 

@@ -28,8 +28,10 @@ function makeSkill(dir, overrides = {}) {
         "Kumpulkan bukti, temukan penyebab, perbaiki satu hal, lalu tes."
       ].join("\n");
     }
-    if (rel === "templates/bot.gs" || rel === "templates/trigger.gs") {
-      content = "// dummy template\nfunction getProp_(k){return null;}\n";
+    if (rel === "templates/bot.gs" || rel === "templates/trigger.gs" ||
+        rel === "templates/webhook.gs" || rel === "templates/calendar.gs" ||
+        rel === "templates/gmail.gs") {
+      content = "function getProp_(k){return null;}\n// dummy template\n";
     }
     if (overrides[rel]) content = overrides[rel];
     fs.writeFileSync(full, content);
