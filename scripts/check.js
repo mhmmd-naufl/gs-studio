@@ -1,0 +1,121 @@
+/**
+ * gas-studio — validasi struktur skill
+ *
+ * Jalan: node scripts/check.js [path-ke-skill]
+ * Return: 0 kalau valid, 1 kalau ada masalah.
+ *
+ * Dipakai juga sebagai tes: tes di tests/ import module ini.
+ */
+
+const fs = require("fs");
+const path = require("path");
+
+// ── Struktur yang wajib ada ──
+const REQUIRED_FILES = [
+  "SKILL.md",
+  "modes/doctor.md",
+  "modes/build.md",
+  "references/telegram.md",
+  "references/sheets.md",
+  "references/security.md",
+  "references/pitfalls.md",
+  "templates/bot.gs",
+  "templates/trigger.gs",
+  "templates/PROJECT.md",
+  "templates/REGRESSION.md",
+  "scripts/diagnose.gs",
+  "scripts/check.js",
+  "tests/check.test.js"
+];
+
+// ── Aturan isi SKILL.md ──
+function checkSkillMd(content) {
+  const errors = [];
+  // Frontmatter wajib: name + description
+  if (!/^---\n[\s\S]*?name:\s*.+\n[\s\S]*?description:\s*.+\n---/.test(content)) {
+    errors.push("SKILL.md: frontmatter name/description tidak lengkap");
+  }
+  if (content.length > 4000) {
+    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
+  }
+  // Aturan wajib harus disebut (case-insensitive)
+  if (!/simpan data dulu/i.test(content)) {
+    errors.push("SKILL.md: aturan 'simpan data dulu' tidak ditemukan");
+  }
+  if (!/konfirmasi/i.test(content)) {
+    errors.push("SKILL.md: aturan konfirmasi sebelum hapus/kirim massal tidak ditemukan");
+  }
+  return errors;
+}
+
+// ── Aturan untuk template .gs ──
+function checkGsTemplate(content, label) {
+  const errors = [];
+  if (content.includes("TELEGRAM_BOT_TOKEN\"") === false &&
+      !content.includes("requireProp_") && !content.includes("getProp_")) {
+    errors.push(label + ": tidak ada akses Script Properties (getProp_/requireProp_)");
+  }
+  // Hardcode token: pola "5534123456:AA..." di dalam string literal
+  if (/\b\d{6,}:[A-Za-z0-9_-]{30,}\b/.test(content)) {
+    errors.push(label + ": terdeteksi token Telegram hardcoded");
+  }
+  // Hardcode API key OpenRouter / Gemini (boleh ada "-" di tengah)
+  if (/sk-or-[A-Za-z0-9_-]{10,}/.test(content)) {
+    errors.push(label + ": terdeteksi API key OpenRouter hardcoded");
+  }
+  return errors;
+}
+
+// ── Validasi utama ──
+function validate(skillDir) {
+  const results = [];
+  const missing = [];
+
+  for (const rel of REQUIRED_FILES) {
+    const full = path.join(skillDir, rel);
+    if (!fs.existsSync(full)) {
+      missing.push(rel);
+      continue;
+    }
+    const content = fs.readFileSync(full, "utf8");
+
+    if (rel === "SKILL.md") {
+      results.push(...checkSkillMd(content).map(e => ({ file: rel, error: e })));
+    } else if (rel === "templates/bot.gs" || rel === "templates/trigger.gs") {
+      results.push(...checkGsTemplate(content, rel).map(e => ({ file: rel, error: e })));
+    }
+  }
+
+  const allErrors = results.filter(r => r.error);
+  return {
+    ok: missing.length === 0 && allErrors.length === 0,
+    missingFiles: missing,
+    errors: allErrors,
+    checkedFiles: REQUIRED_FILES.length - missing.length
+  };
+}
+
+// ── CLI ──
+if (require.main === module) {
+  const dir = process.argv[2] || path.join(__dirname, "..");
+  const res = validate(dir);
+  console.log("check.js — hasil validasi");
+  console.log("File diperiksa: " + res.checkedFiles + "/" + REQUIRED_FILES.length);
+  if (res.missingFiles.length) {
+    console.log("File hilang:");
+    res.missingFiles.forEach(f => console.log("  - " + f));
+  }
+  if (res.errors.length) {
+    console.log("Error:");
+    res.errors.forEach(e => console.log("  [" + e.file + "] " + e.error));
+  }
+  if (res.ok) {
+    console.log("Status: VALID");
+    process.exit(0);
+  } else {
+    console.log("Status: GAGAL (" + res.missingFiles.length + " hilang, " + res.errors.length + " error)");
+    process.exit(1);
+  }
+}
+
+module.exports = { validate, REQUIRED_FILES, checkSkillMd, checkGsTemplate };
