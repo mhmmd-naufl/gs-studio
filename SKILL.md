@@ -1,6 +1,25 @@
 ---
 name: gas-studio
-description: Bangun dan perbaiki bot Telegram serta automasi Google Apps Script (Sheets dan produk Google lain). Pakai saat user minta bikin bot Telegram, automasi Sheets/Calendar/Docs/Gmail, atau ada error di Apps Script. Bahasa santai, langsung ke inti.
+version: 2.0.0
+last_updated: "2026-12-30"
+description: |
+  Skill untuk bangun dan perbaiki bot Telegram & automasi Google Apps Script.
+  Mode Doctor (diagnosis error) dan Build (bangun dari nol).
+  Produk: Telegram Bot API, Sheets, Calendar, Gmail. AI (OpenRouter/Gemini) opsional.
+tags:
+  - telegram
+  - apps-script
+  - google-sheets
+  - automation
+  - bot
+required_environment:
+  - "Node.js (untuk tes check.js)"
+  - "Akun Google (untuk tes manual di Apps Script)"
+  - "Akun Telegram (untuk tes manual bot)"
+compatibility:
+  - "Claude Code"
+  - "OpenCode"
+  - "Semua harness yang mendukung SKILL.md"
 ---
 
 # gas-studio

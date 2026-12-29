@@ -91,7 +91,14 @@ Untuk menambah fitur atau perbaiki skill:
 1. Jalankan `node scripts/check.js` — harus VALID
 2. Tambah tes di `tests/check.test.js`
 3. Update `SKILL.md` kalau ada aturan baru
-4. Push ke GitHub
+4. Update `version` di frontmatter `SKILL.md`
+5. Push ke GitHub
+
+## Metadata
+
+- **Versi:** 2.0.0
+- **Lisensi:** MIT (lihat `LICENSE`)
+- **Kompatibel:** Claude Code, OpenCode, dan harness lain yang mendukung `SKILL.md`
 
 ## Lisensi
 

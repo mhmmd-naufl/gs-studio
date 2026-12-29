@@ -13,6 +13,8 @@ const path = require("path");
 // ── Struktur yang wajib ada ──
 const REQUIRED_FILES = [
   "SKILL.md",
+  "README.md",
+  "LICENSE",
   "modes/doctor.md",
   "modes/build.md",
   "references/telegram.md",
@@ -36,9 +38,19 @@ const REQUIRED_FILES = [
 // ── Aturan isi SKILL.md ──
 function checkSkillMd(content) {
   const errors = [];
-  // Frontmatter wajib: name + description
-  if (!/^---\n[\s\S]*?name:\s*.+\n[\s\S]*?description:\s*.+\n---/.test(content)) {
-    errors.push("SKILL.md: frontmatter name/description tidak lengkap");
+  // Frontmatter wajib: name + description (boleh multi-line YAML block)
+  const fmMatch = content.match(/^---\n([\s\S]*?)\n---/);
+  if (!fmMatch) {
+    errors.push("SKILL.md: frontmatter tidak ditemukan");
+  } else {
+    const fm = fmMatch[1];
+    if (!/\bname:\s*.+/m.test(fm)) {
+      errors.push("SKILL.md: field 'name' tidak ada");
+    }
+    // description boleh berupa YAML block (|, >) atau string biasa
+    if (!/\bdescription:\s*(\S|\||>)/m.test(fm)) {
+      errors.push("SKILL.md: field 'description' kosong");
+    }
   }
   if (content.length > 4000) {
     errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
@@ -49,6 +61,19 @@ function checkSkillMd(content) {
   }
   if (!/konfirmasi/i.test(content)) {
     errors.push("SKILL.md: aturan konfirmasi sebelum hapus/kirim massal tidak ditemukan");
+  }
+  // SKILL.md harus pendek (detail di file lain)
+  if (content.length > 4000) {
+    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
+  }
+  // version: opsional tapi kalau ada, harus terisi
+  const verLine = content.match(/^version:\s*(\S+)$/m);
+  if (verLine && verLine[1] === "undefined") {
+    errors.push("SKILL.md: version terisi 'undefined'");
+  }
+  // SKILL.md harus pendek (detail di file lain)
+  if (content.length > 4000) {
+    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
   }
   return errors;
 }
