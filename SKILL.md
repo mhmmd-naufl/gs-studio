@@ -1,6 +1,6 @@
 ---
 name: gas-studio
-version: 2.0.0
+version: 2.1.0
 last_updated: "2026-12-30"
 description: |
   Skill untuk bangun dan perbaiki bot Telegram & automasi Google Apps Script.
@@ -56,6 +56,7 @@ Kalau ambigu, tanya user dulu, jangan tebak.
 - `references/pitfalls.md` — daftar jebakan umum (debounce, rate limit, dobel)
 - `references/openrouter.md` — pola callAi_, limit, error handling, nama model
 - `references/calendar-gmail.md` — akses Calendar/Gmail, struktur sheet, limit
+- `references/performance.md` — batch operations, kuota 6 menit, limit sel (dari docs resmi)
 
 ## Template
 
@@ -76,3 +77,4 @@ Kalau ambigu, tanya user dulu, jangan tebak.
 ## Skenario evaluasi
 
 - `evals/` — 3 skenario normal + 3 project yang sengaja dirusak. Tes manual di akun Google/Telegram user, bukan otomatis.
+- `scripts/bot-flow-test.js` — **executable eval**: tes logika inti (dedup, save-dulu-baru-AI, penyamaran token) dengan mock, tanpa akun. Jalan: `node scripts/bot-flow-test.js`

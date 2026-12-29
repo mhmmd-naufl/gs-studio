@@ -15,6 +15,7 @@ const REQUIRED_FILES = [
   "SKILL.md",
   "README.md",
   "LICENSE",
+  "CHANGELOG.md",
   "modes/doctor.md",
   "modes/build.md",
   "references/telegram.md",
@@ -23,6 +24,7 @@ const REQUIRED_FILES = [
   "references/pitfalls.md",
   "references/openrouter.md",
   "references/calendar-gmail.md",
+  "references/performance.md",
   "templates/bot.gs",
   "templates/trigger.gs",
   "templates/webhook.gs",
@@ -32,6 +34,7 @@ const REQUIRED_FILES = [
   "templates/REGRESSION.md",
   "scripts/diagnose.gs",
   "scripts/check.js",
+  "scripts/bot-flow-test.js",
   "tests/check.test.js"
 ];
 
@@ -52,9 +55,6 @@ function checkSkillMd(content) {
       errors.push("SKILL.md: field 'description' kosong");
     }
   }
-  if (content.length > 4000) {
-    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
-  }
   // Aturan wajib harus disebut (case-insensitive)
   if (!/simpan data dulu/i.test(content)) {
     errors.push("SKILL.md: aturan 'simpan data dulu' tidak ditemukan");
@@ -62,18 +62,15 @@ function checkSkillMd(content) {
   if (!/konfirmasi/i.test(content)) {
     errors.push("SKILL.md: aturan konfirmasi sebelum hapus/kirim massal tidak ditemukan");
   }
-  // SKILL.md harus pendek (detail di file lain)
-  if (content.length > 4000) {
-    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
+  // SKILL.md harus pendek (detail di file lain) — ukur BODY, bukan frontmatter
+  const bodyLen = fmMatch ? content.length - fmMatch[0].length : content.length;
+  if (bodyLen > 4000) {
+    errors.push("SKILL.md body terlalu panjang (" + bodyLen + " char) — pindahkan detail ke file lain");
   }
   // version: opsional tapi kalau ada, harus terisi
   const verLine = content.match(/^version:\s*(\S+)$/m);
   if (verLine && verLine[1] === "undefined") {
     errors.push("SKILL.md: version terisi 'undefined'");
-  }
-  // SKILL.md harus pendek (detail di file lain)
-  if (content.length > 4000) {
-    errors.push("SKILL.md: terlalu panjang (" + content.length + " char) — pindahkan detail ke file lain");
   }
   return errors;
 }

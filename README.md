@@ -76,6 +76,9 @@ Pergi ke **Project Settings → Script Properties** dan isi:
 # Tes check.js (bisa di Node.js mana
 # Tanpa akun Google)
 node --test tests/check.test.js
+
+# Executable eval: tes logika inti bot (mock, tanpa akun)
+node scripts/bot-flow-test.js
 ```
 
 ## Evals (butuh akun Google/Telegram)
