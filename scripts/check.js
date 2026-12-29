@@ -51,8 +51,11 @@ function checkSkillMd(content) {
 // ── Aturan untuk template .gs ──
 function checkGsTemplate(content, label) {
   const errors = [];
-  if (content.includes("TELEGRAM_BOT_TOKEN\"") === false &&
-      !content.includes("requireProp_") && !content.includes("getProp_")) {
+  // Apps Script tidak punya console.log — harus Logger.log
+  if (/\bconsole\.(log|error|warn|info)\s*\(/.test(content)) {
+    errors.push(label + ": ketemu console.* — di Apps Script pakai Logger.log");
+  }
+  if (!content.includes("requireProp_") && !content.includes("getProp_")) {
     errors.push(label + ": tidak ada akses Script Properties (getProp_/requireProp_)");
   }
   // Hardcode token: pola "5534123456:AA..." di dalam string literal

@@ -149,7 +149,7 @@ function backfillWaitingAi() {
     }
   }
 
-  if (processed > 0) console.log("Backfill: " + processed + " baris diproses");
+  if (processed > 0) Logger.log("Backfill: " + processed + " baris diproses");
 }
 
 // ─────────────────────────────────────────

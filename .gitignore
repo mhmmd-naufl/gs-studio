@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+npm-debug.log
+
+# Python (kalau ada tes lain)
+__pycache__/
+*.pyc
+
+# Log & data lokal
+*.log
+tmp/
+temp/
+
+# Secret lokal (jangan pernah commit ini)
+.env
+*.secret

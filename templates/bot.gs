@@ -26,7 +26,7 @@ function setup() {
   if (!props.getProperty("LAST_UPDATE_ID")) {
     props.setProperty("LAST_UPDATE_ID", "0");
   }
-  console.log("Setup selesai. Cek Script Properties sudah diisi.");
+  Logger.log("Setup selesai. Cek Script Properties sudah diisi.");
 }
 
 // ─────────────────────────────────────────
@@ -127,7 +127,7 @@ function updateAiResult_(chatId, timestamp, output, status) {
       return;
     }
   }
-  console.log("Baris data tak ditemukan untuk update (chat=" + chatId + ")");
+  Logger.log("Baris data tak ditemukan untuk update (chat=" + chatId + ")");
 }
 
 // ─────────────────────────────────────────
@@ -203,7 +203,7 @@ function handleUpdates_() {
     try {
       tg_("sendMessage", { chat_id: chatId, text: aiOutput });
     } catch (e) {
-      console.error("Gagal kirim: " + e.message);
+      Logger.log("Gagal kirim: " + e.message);
     }
   });
 

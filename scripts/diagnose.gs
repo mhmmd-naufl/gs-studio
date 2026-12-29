@@ -81,7 +81,7 @@ function diagnose() {
 
   // ── Output: log + kembalikan JSON string ──
   const json = JSON.stringify(out, null, 2);
-  console.log(json);
+  Logger.log(json);
   return json;
 }
 

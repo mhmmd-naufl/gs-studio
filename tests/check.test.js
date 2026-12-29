@@ -92,9 +92,16 @@ test("template .gs dengan API key hardcoded → error", () => {
 
 test("template .gs bersih → tidak ada error", () => {
   const clean = checkGsTemplate(
-    'function f(){ const t = requireProp_("TELEGRAM_BOT_TOKEN"); }\n',
+    'function f(){ const t = requireProp_("TELEGRAM_BOT_TOKEN"); Logger.log(t); }\n',
     "templates/bot.gs");
   assert.strictEqual(clean.length, 0);
+});
+
+test("template .gs dengan console.log → error", () => {
+  const bad = checkGsTemplate(
+    'function f(){ console.log("halo"); }\n',
+    "templates/bot.gs");
+  assert.ok(bad.some(e => e.includes("console")));
 });
 
 test("checkSkillMd: frontmatter valid → tidak ada error frontmatter", () => {
