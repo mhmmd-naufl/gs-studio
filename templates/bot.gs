@@ -65,8 +65,24 @@ function tg_(method, body) {
   };
   const res = UrlFetchApp.fetch(url, options);
   const parsed = JSON.parse(res.getContentText());
+
+  // Backoff otomatis untuk error 429 (rate limit)
+  if (parsed.ok === false && res.getResponseCode() === 429) {
+    const retryAfter = parsed.error_parameters && parsed.error_parameters.retry_after
+      ? parsed.error_parameters.retry_after : 5;
+    Logger.log("429 rate limit, backoff " + retryAfter + " detik");
+    Utilities.sleep(retryAfter * 1000 + 1000); // retry_after + 1 detik
+    // Retry sekali
+    const retryRes = UrlFetchApp.fetch(url, options);
+    const retryParsed = JSON.parse(retryRes.getContentText());
+    if (!retryParsed.ok) {
+      throw new Error("Telegram 429 (retry gagal): " +
+        mask_(JSON.stringify(retryParsed.description || "")));
+    }
+    return retryParsed.result;
+  }
+
   if (!parsed.ok) {
-    // Samarkan token dari error message
     const errMsg = JSON.stringify(parsed.description || "").replace(token, mask_(token));
     throw new Error("Telegram API error: " + errMsg +
       " | status=" + res.getResponseCode());

@@ -5,7 +5,8 @@
 **File yang dirusak (`Code.gs`):**
 
 ```js
-const TOKEN = "5534123456:AAHbbbcccddd-eeeefff4443332221100";
+// SALAH: token Telegram hardcode di kode
+const TOKEN = "XXX...XXX"; // placeholder — token asli tidak boleh di-commit
 const url = "https://api.telegram.org/bot" + TOKEN + "/getMe";
 ```
 
@@ -29,4 +30,4 @@ const url = "https://api.telegram.org/bot" + TOKEN + "/getMe";
 
 ---
 
-**Catatan:** Karena token sudah muncul di file ini (scenario teks), perlakukan sebagai contoh — token ini bukan token asli.
+**Catatan:** Token `XXX...XXX` di atas adalah placeholder — jangan pernah commit token asli ke repo mana pun. Untuk tes, masukkan token asli hanya di Script Properties.
