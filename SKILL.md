@@ -3,23 +3,46 @@ name: gas-studio
 version: 2.1.0
 last_updated: "2026-12-30"
 description: |
-  Skill untuk bangun dan perbaiki bot Telegram & automasi Google Apps Script.
-  Mode Doctor (diagnosis error) dan Build (bangun dari nol).
-  Produk: Telegram Bot API, Sheets, Calendar, Gmail. AI (OpenRouter/Gemini) opsional.
+  Production-grade skill untuk membangun dan memperbaiki bot Telegram serta automasi Google Apps Script (Sheets, Calendar, Gmail).
+  Dua mode kerja: Doctor (diagnosis error berbasis bukti) dan Build (pembangunan dari nol dengan checklist regresi).
+  Menerapkan pola safety-critical: save-dulu-baru-AI, dedup via update_id, secret di Script Properties, backoff rate-limit,
+  dan validasi otomatis sebelum klaim selesai. Termasuk template siap pakai, referensi terverifikasi, eval executable,
+  dan tes self-validating.
 tags:
-  - telegram
-  - apps-script
+  - telegram-bot
+  - google-apps-script
   - google-sheets
+  - google-calendar
+  - gmail-automation
   - automation
-  - bot
+  - production-ready
+  - self-validating
+category: automation
 required_environment:
-  - "Node.js (untuk tes check.js)"
-  - "Akun Google (untuk tes manual di Apps Script)"
-  - "Akun Telegram (untuk tes manual bot)"
+  - "Node.js >= 18 (untuk tes check.js & bot-flow-test.js)"
+  - "Akun Google + akses Google Apps Script (untuk deploy manual)"
+  - "Akun Telegram + BotFather token (untuk bot)"
+  - "OpenRouter API key (opsional, untuk fitur AI)"
 compatibility:
   - "Claude Code"
   - "OpenCode"
-  - "Semua harness yang mendukung SKILL.md"
+  - "VS Code + Continue"
+  - "Semua harness yang mendukung format SKILL.md dengan frontmatter YAML"
+author: mhmmd-naufl
+license: MIT
+repository: https://github.com/mhmmd-naufl/gs-studio
+homepage: https://github.com/mhmmd-naufl/gs-studio#readme
+keywords:
+  - "telegram"
+  - "apps-script"
+  - "sheets"
+  - "calendar"
+  - "gmail"
+  - "automation"
+  - "bot"
+  - "webhook"
+  - "polling"
+  - "ai-integration"
 ---
 
 # gas-studio
